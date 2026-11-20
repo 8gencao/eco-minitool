@@ -1,0 +1,112 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+  overflow: hidden;
+  height: 100%;
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: system-ui, sans-serif;
+}
+canvas {
+  display: block;
+}
+button {
+  font-family: system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+.hidden {
+  display: none !important;
+}
+
+/* 左下虚拟摇杆：底座 160px，摇柄 64px */
+#joystick {
+  position: fixed;
+  left: 16px;
+  bottom: 40px;
+  bottom: calc(40px + env(safe-area-inset-bottom));
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 2px solid rgba(180, 210, 235, 0.35);
+  background: rgba(180, 210, 235, 0.08);
+  z-index: 10;
+}
+#stick {
+  position: absolute;
+  left: 48px;
+  top: 48px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(232, 246, 255, 0.28);
+  border: 2px solid rgba(232, 246, 255, 0.5);
+}
+
+/* 右下发声按钮：96px 圆钮 */
+#pingBtn {
+  position: fixed;
+  right: 16px;
+  bottom: 40px;
+  bottom: calc(40px + env(safe-area-inset-bottom));
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 2px solid rgba(150, 214, 255, 0.6);
+  background: rgba(150, 214, 255, 0.18);
+  color: #e8f6ff;
+  font-size: 20px;
+  z-index: 10;
+}
+#pingBtn.pressed {
+  background: rgba(150, 214, 255, 0.45);
+}
+
+/* 右上重开按钮：仅游玩中显示 */
+#restartBtn {
+  position: fixed;
+  top: 56px;
+  top: calc(56px + env(safe-area-inset-top));
+  right: 12px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(180, 210, 235, 0.4);
+  background: rgba(180, 210, 235, 0.1);
+  color: rgba(232, 246, 255, 0.85);
+  font-size: 15px;
+  z-index: 10;
+}
+
+/* 开始按钮：标题与通关画面显示 */
+#startBtn {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 96px;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  height: 52px;
+  padding: 0 36px;
+  border-radius: 26px;
+  border: 2px solid rgba(150, 214, 255, 0.7);
+  background: rgba(150, 214, 255, 0.2);
+  color: #e8f6ff;
+  font-size: 19px;
+  z-index: 10;
+}
+
+footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 12px;
+  color: rgba(180, 210, 235, 0.45);
+  z-index: 10;
+  pointer-events: none;
+}
